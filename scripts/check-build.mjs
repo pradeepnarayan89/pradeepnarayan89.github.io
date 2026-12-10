@@ -61,6 +61,14 @@ for (const marker of ['Apple', 'iPhone', 'GPSLatitude', 'DateTimeOriginal']) {
   if (photo.includes(marker)) fail(`photo.jpg still contains "${marker}" metadata`);
 }
 
+// 5b. Every page carries a CSP that forbids inline scripts without a hash
+for (const page of pages) {
+  const text = readFileSync(page, 'utf8');
+  const csp = text.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/);
+  if (!csp) fail(`${page} has no Content-Security-Policy meta tag`);
+  else if (/script-src[^;]*'unsafe-(inline|eval)'/.test(csp[1])) fail(`${page} CSP allows unsafe script execution`);
+}
+
 // 6. GitHub Pages must not run Jekyll over the _next folder
 if (!existsSync(join(OUT, '.nojekyll'))) fail('.nojekyll is missing from the export');
 

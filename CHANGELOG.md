@@ -1,3 +1,10 @@
+## [1.1.5](https://github.com/pradeepnarayan89/pradeepnarayan89.github.io/compare/v1.1.4...v1.1.5) (2026-12-10)
+
+
+### Bug Fixes
+
+* **security:** add hash-based CSP meta tag and strip photo metadata ([5e72c1f](https://github.com/pradeepnarayan89/pradeepnarayan89.github.io/commit/5e72c1f359d4928831d3627bbd13dc984e542ead))
+
 ## [1.1.4](https://github.com/pradeepnarayan89/pradeepnarayan89.github.io/compare/v1.1.3...v1.1.4) (2026-11-21)
 
 
